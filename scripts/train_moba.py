@@ -285,8 +285,7 @@ def main():
         learning_rate=args.learning_rate,
         warmup_ratio=args.warmup_ratio,
         logging_steps=args.logging_steps,
-        save_steps=save_steps,
-        save_total_limit=2,
+        save_strategy="no",
         bf16=args.bf16,
         dataloader_num_workers=2,
         lr_scheduler_type="cosine",
@@ -309,10 +308,7 @@ def main():
     print("[Train] Starting training ...")
     trainer.train(resume_from_checkpoint=None)
 
-    final_dir = os.path.join(args.output_dir, "final")
-    trainer.save_model(final_dir)
-    tokenizer.save_pretrained(final_dir)
-    print(f"[Train] Done. Model saved to {final_dir}")
+    print("[Train] Done. No checkpoints or final model were saved (save_strategy='no').")
 
 
 if __name__ == "__main__":
