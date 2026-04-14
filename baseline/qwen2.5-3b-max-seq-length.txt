@@ -1,0 +1,9 @@
+Qwen2.5-3B-Instruct Max Seq Length Scan Results (init branch, no optimizations)
+======================================================================
+seq_length=  2048: OK
+seq_length=  4096: OK
+seq_length=  8192: FAILED (code 1)
+seq_length= 16384: FAILED (code 1)
+seq_length= 32768: FAILED (code 1)
+
+Max safe 2^n seq length: 4096

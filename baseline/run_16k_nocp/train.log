@@ -1,115 +1,0 @@
-`torch_dtype` is deprecated! Use `dtype` instead!
-/home/konghuanjun/MoBA/scripts/train_moba.py:139: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `MFUTrainer.__init__`. Use `processing_class` instead.
-  super().__init__(*args, **kwargs)
-The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
-[MoBA] Registered attn backend 'moba' (chunk_size=2048, topk=3)
-[Model] Loading /home/konghuanjun/Qwen2.5-0.5B ...
-[Model] Loaded. Total parameters: 494.03M
-[Data] Loading corpus from data/train/corpus.parquet ...
-[Data] Raw documents: 3489
-[Data] Packed training examples: 54 (block_size=16384)
-[Train] Starting training ...
-  0%|          | 0/21 [00:00<?, ?it/s]/home/konghuanjun/MoBA/moba/moba_efficient.py:133: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1432.)
-  max_lse_1d = max_lse_1d.index_reduce(
-  5%|▍         | 1/21 [00:08<02:43,  8.16s/it]                                                5%|▍         | 1/21 [00:08<02:43,  8.16s/it] 10%|▉         | 2/21 [00:15<02:24,  7.61s/it]                                               10%|▉         | 2/21 [00:15<02:24,  7.61s/it] 14%|█▍        | 3/21 [00:22<02:13,  7.43s/it]                                               14%|█▍        | 3/21 [00:22<02:13,  7.43s/it] 19%|█▉        | 4/21 [00:29<02:04,  7.34s/it]                                               19%|█▉        | 4/21 [00:29<02:04,  7.34s/it] 24%|██▍       | 5/21 [00:37<01:56,  7.29s/it]                                               24%|██▍       | 5/21 [00:37<01:56,  7.29s/it] 29%|██▊       | 6/21 [00:44<01:48,  7.25s/it]                                               29%|██▊       | 6/21 [00:44<01:48,  7.25s/it] 33%|███▎      | 7/21 [00:49<01:33,  6.65s/it]                                               33%|███▎      | 7/21 [00:49<01:33,  6.65s/it]{'loss': 10.2355, 'grad_norm': 154.0, 'learning_rate': 0.0, 'epoch': 0.15}
-[MFU] step=   1 time=1799.6ms throughput=  18209 tok/s MFU=36.47%
-[MFU] step=   1 time=1800.6ms throughput=  18198 tok/s MFU=36.45%
-[MFU] step=   1 time=1801.1ms throughput=  18193 tok/s MFU=36.44%
-[MFU] step=   1 time=1800.8ms throughput=  18196 tok/s MFU=36.44%
-{'loss': 10.7015, 'grad_norm': 173.0, 'learning_rate': 6.666666666666667e-06, 'epoch': 0.3}
-[MFU] step=   2 time=1799.6ms throughput=  18208 tok/s MFU=36.47%
-[MFU] step=   2 time=1801.9ms throughput=  18186 tok/s MFU=36.42%
-[MFU] step=   2 time=1793.1ms throughput=  18275 tok/s MFU=36.60%
-[MFU] step=   2 time=1798.8ms throughput=  18216 tok/s MFU=36.48%
-{'loss': 10.0986, 'grad_norm': 169.0, 'learning_rate': 1.3333333333333333e-05, 'epoch': 0.44}
-[MFU] step=   3 time=1788.6ms throughput=  18321 tok/s MFU=36.69%
-[MFU] step=   3 time=1795.1ms throughput=  18255 tok/s MFU=36.56%
-[MFU] step=   3 time=1795.4ms throughput=  18252 tok/s MFU=36.55%
-[MFU] step=   3 time=1790.4ms throughput=  18302 tok/s MFU=36.66%
-{'loss': 9.683, 'grad_norm': 167.0, 'learning_rate': 2e-05, 'epoch': 0.59}
-[MFU] step=   4 time=1795.9ms throughput=  18246 tok/s MFU=36.54%
-[MFU] step=   4 time=1788.3ms throughput=  18323 tok/s MFU=36.70%
-[MFU] step=   4 time=1789.2ms throughput=  18314 tok/s MFU=36.68%
-[MFU] step=   4 time=1790.2ms throughput=  18305 tok/s MFU=36.66%
-{'loss': 8.6582, 'grad_norm': 119.0, 'learning_rate': 1.9848077530122083e-05, 'epoch': 0.74}
-[MFU] step=   5 time=1787.6ms throughput=  18330 tok/s MFU=36.71%
-[MFU] step=   5 time=1788.4ms throughput=  18322 tok/s MFU=36.70%
-[MFU] step=   5 time=1792.0ms throughput=  18285 tok/s MFU=36.62%
-[MFU] step=   5 time=1790.3ms throughput=  18303 tok/s MFU=36.66%
-{'loss': 8.4076, 'grad_norm': 90.0, 'learning_rate': 1.9396926207859085e-05, 'epoch': 0.89}
-[MFU] step=   6 time=1787.2ms throughput=  18335 tok/s MFU=36.72%
-[MFU] step=   6 time=1788.6ms throughput=  18321 tok/s MFU=36.69%
-[MFU] step=   6 time=1786.5ms throughput=  18342 tok/s MFU=36.74%
-{'loss': 7.981, 'grad_norm': 121.0, 'learning_rate': 1.866025403784439e-05, 'epoch': 1.0}
- 38%|███▊      | 8/21 [00:56<01:29,  6.87s/it]                                               38%|███▊      | 8/21 [00:56<01:29,  6.87s/it] 43%|████▎     | 9/21 [01:04<01:23,  6.97s/it]                                               43%|████▎     | 9/21 [01:04<01:23,  6.97s/it] 48%|████▊     | 10/21 [01:11<01:17,  7.04s/it]                                                48%|████▊     | 10/21 [01:11<01:17,  7.04s/it] 52%|█████▏    | 11/21 [01:18<01:10,  7.08s/it]                                                52%|█████▏    | 11/21 [01:18<01:10,  7.08s/it] 57%|█████▋    | 12/21 [01:25<01:04,  7.11s/it]                                                57%|█████▋    | 12/21 [01:25<01:04,  7.11s/it] 62%|██████▏   | 13/21 [01:32<00:57,  7.13s/it]                                                62%|██████▏   | 13/21 [01:32<00:57,  7.13s/it] 67%|██████▋   | 14/21 [01:38<00:46,  6.62s/it]                                                67%|██████▋   | 14/21 [01:38<00:46,  6.62s/it][MFU] step=   7 time=1791.7ms throughput=  18288 tok/s MFU=36.63%
-[MFU] step=   7 time=1788.9ms throughput=  18317 tok/s MFU=36.69%
-[MFU] step=   7 time=1787.1ms throughput=  18336 tok/s MFU=36.72%
-[MFU] step=   7 time=1790.1ms throughput=  18305 tok/s MFU=36.66%
-{'loss': 7.9896, 'grad_norm': 82.5, 'learning_rate': 1.766044443118978e-05, 'epoch': 1.15}
-[MFU] step=   8 time=1787.4ms throughput=  18333 tok/s MFU=36.72%
-[MFU] step=   8 time=1789.3ms throughput=  18314 tok/s MFU=36.68%
-[MFU] step=   8 time=1789.4ms throughput=  18312 tok/s MFU=36.68%
-[MFU] step=   8 time=1788.7ms throughput=  18320 tok/s MFU=36.69%
-{'loss': 7.7918, 'grad_norm': 60.5, 'learning_rate': 1.6427876096865394e-05, 'epoch': 1.3}
-[MFU] step=   9 time=1792.6ms throughput=  18280 tok/s MFU=36.61%
-[MFU] step=   9 time=1786.0ms throughput=  18347 tok/s MFU=36.75%
-[MFU] step=   9 time=1788.9ms throughput=  18318 tok/s MFU=36.69%
-[MFU] step=   9 time=1790.0ms throughput=  18306 tok/s MFU=36.66%
-{'loss': 7.8446, 'grad_norm': 39.75, 'learning_rate': 1.5000000000000002e-05, 'epoch': 1.44}
-[MFU] step=  10 time=1787.5ms throughput=  18332 tok/s MFU=36.72%
-[MFU] step=  10 time=1791.9ms throughput=  18287 tok/s MFU=36.63%
-[MFU] step=  10 time=1788.4ms throughput=  18322 tok/s MFU=36.70%
-[MFU] step=  10 time=1787.5ms throughput=  18332 tok/s MFU=36.72%
-{'loss': 7.79, 'grad_norm': 53.75, 'learning_rate': 1.342020143325669e-05, 'epoch': 1.59}
-[MFU] step=  11 time=1787.3ms throughput=  18334 tok/s MFU=36.72%
-[MFU] step=  11 time=1788.8ms throughput=  18319 tok/s MFU=36.69%
-[MFU] step=  11 time=1789.6ms throughput=  18310 tok/s MFU=36.67%
-[MFU] step=  11 time=1794.8ms throughput=  18257 tok/s MFU=36.57%
-{'loss': 7.7839, 'grad_norm': 56.0, 'learning_rate': 1.1736481776669307e-05, 'epoch': 1.74}
-[MFU] step=  12 time=1786.1ms throughput=  18346 tok/s MFU=36.74%
-[MFU] step=  12 time=1790.1ms throughput=  18305 tok/s MFU=36.66%
-[MFU] step=  12 time=1786.1ms throughput=  18346 tok/s MFU=36.74%
-[MFU] step=  12 time=1791.0ms throughput=  18296 tok/s MFU=36.64%
-{'loss': 7.5978, 'grad_norm': 64.5, 'learning_rate': 1e-05, 'epoch': 1.89}
-[MFU] step=  13 time=1783.9ms throughput=  18368 tok/s MFU=36.79%
-[MFU] step=  13 time=1789.2ms throughput=  18314 tok/s MFU=36.68%
-[MFU] step=  13 time=1787.1ms throughput=  18336 tok/s MFU=36.72%
-{'loss': 7.7915, 'grad_norm': 52.5, 'learning_rate': 8.263518223330698e-06, 'epoch': 2.0}
- 71%|███████▏  | 15/21 [01:45<00:41,  6.86s/it]                                                71%|███████▏  | 15/21 [01:45<00:41,  6.86s/it] 76%|███████▌  | 16/21 [01:52<00:34,  6.96s/it]                                                76%|███████▌  | 16/21 [01:52<00:34,  6.96s/it] 81%|████████  | 17/21 [02:00<00:28,  7.03s/it]                                                81%|████████  | 17/21 [02:00<00:28,  7.03s/it] 86%|████████▌ | 18/21 [02:07<00:21,  7.08s/it]                                                86%|████████▌ | 18/21 [02:07<00:21,  7.08s/it] 90%|█████████ | 19/21 [02:14<00:14,  7.11s/it]                                                90%|█████████ | 19/21 [02:14<00:14,  7.11s/it] 95%|█████████▌| 20/21 [02:21<00:07,  7.13s/it]                                                95%|█████████▌| 20/21 [02:21<00:07,  7.13s/it]100%|██████████| 21/21 [02:27<00:00,  6.62s/it]                                               100%|██████████| 21/21 [02:27<00:00,  6.62s/it]                                               100%|██████████| 21/21 [02:27<00:00,  6.62s/it]100%|██████████| 21/21 [02:27<00:00,  7.00s/it]
-[MFU] step=  14 time=1790.8ms throughput=  18298 tok/s MFU=36.65%
-[MFU] step=  14 time=1786.2ms throughput=  18345 tok/s MFU=36.74%
-[MFU] step=  14 time=1792.8ms throughput=  18278 tok/s MFU=36.61%
-[MFU] step=  14 time=1790.3ms throughput=  18303 tok/s MFU=36.66%
-{'loss': 7.5637, 'grad_norm': 71.5, 'learning_rate': 6.579798566743314e-06, 'epoch': 2.15}
-[MFU] step=  15 time=1789.5ms throughput=  18312 tok/s MFU=36.68%
-[MFU] step=  15 time=1791.1ms throughput=  18295 tok/s MFU=36.64%
-[MFU] step=  15 time=1790.0ms throughput=  18306 tok/s MFU=36.66%
-[MFU] step=  15 time=1788.9ms throughput=  18318 tok/s MFU=36.69%
-{'loss': 7.7557, 'grad_norm': 48.0, 'learning_rate': 5.000000000000003e-06, 'epoch': 2.3}
-[MFU] step=  16 time=1792.1ms throughput=  18285 tok/s MFU=36.62%
-[MFU] step=  16 time=1790.9ms throughput=  18297 tok/s MFU=36.65%
-[MFU] step=  16 time=1787.1ms throughput=  18336 tok/s MFU=36.72%
-[MFU] step=  16 time=1789.0ms throughput=  18316 tok/s MFU=36.68%
-{'loss': 7.6721, 'grad_norm': 51.5, 'learning_rate': 3.5721239031346067e-06, 'epoch': 2.44}
-[MFU] step=  17 time=1790.9ms throughput=  18297 tok/s MFU=36.65%
-[MFU] step=  17 time=1788.8ms throughput=  18318 tok/s MFU=36.69%
-[MFU] step=  17 time=1792.0ms throughput=  18286 tok/s MFU=36.62%
-[MFU] step=  17 time=1784.1ms throughput=  18366 tok/s MFU=36.78%
-{'loss': 7.6821, 'grad_norm': 52.25, 'learning_rate': 2.339555568810221e-06, 'epoch': 2.59}
-[MFU] step=  18 time=1791.8ms throughput=  18287 tok/s MFU=36.63%
-[MFU] step=  18 time=1787.2ms throughput=  18335 tok/s MFU=36.72%
-[MFU] step=  18 time=1790.1ms throughput=  18305 tok/s MFU=36.66%
-[MFU] step=  18 time=1793.3ms throughput=  18273 tok/s MFU=36.60%
-{'loss': 7.569, 'grad_norm': 50.25, 'learning_rate': 1.339745962155613e-06, 'epoch': 2.74}
-[MFU] step=  19 time=1787.4ms throughput=  18333 tok/s MFU=36.72%
-[MFU] step=  19 time=1789.6ms throughput=  18310 tok/s MFU=36.67%
-[MFU] step=  19 time=1785.4ms throughput=  18354 tok/s MFU=36.76%
-[MFU] step=  19 time=1790.9ms throughput=  18297 tok/s MFU=36.65%
-{'loss': 7.6638, 'grad_norm': 45.0, 'learning_rate': 6.030737921409169e-07, 'epoch': 2.89}
-[MFU] step=  20 time=1786.9ms throughput=  18338 tok/s MFU=36.73%
-[MFU] step=  20 time=1790.9ms throughput=  18297 tok/s MFU=36.65%
-[MFU] step=  20 time=1789.3ms throughput=  18314 tok/s MFU=36.68%
-{'loss': 7.5957, 'grad_norm': 48.25, 'learning_rate': 1.519224698779198e-07, 'epoch': 3.0}
-{'train_runtime': 147.1048, 'train_samples_per_second': 1.101, 'train_steps_per_second': 0.143, 'train_loss': 8.278885546184721, 'epoch': 3.0}
-[Train] Done. Model saved to baseline/run_16k_nocp/final
-[W414 08:54:05.654703528 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

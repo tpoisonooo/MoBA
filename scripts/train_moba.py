@@ -44,8 +44,8 @@ def parse_args():
     parser.add_argument(
         "--model",
         type=str,
-        default="Qwen/Qwen2.5-0.5B",
-        help="Base model name or local path (e.g. Qwen/Qwen2.5-0.5B, meta-llama/Llama-3.2-1B)",
+        default="/home/konghuanjun/Qwen2.5-3B-Instruct",
+        help="Base model name or local path",
     )
     parser.add_argument(
         "--data",
@@ -62,7 +62,7 @@ def parse_args():
     parser.add_argument(
         "--moba_chunk_size",
         type=int,
-        default=512,
+        default=2048,
         help="MoBA KV block size",
     )
     parser.add_argument(
@@ -74,7 +74,7 @@ def parse_args():
     parser.add_argument(
         "--block_size",
         type=int,
-        default=1024,
+        default=4096,
         help="Sequence length for packing (should be >= moba_chunk_size)",
     )
     parser.add_argument(
@@ -85,7 +85,7 @@ def parse_args():
     parser.add_argument(
         "--per_device_train_batch_size",
         type=int,
-        default=1,
+        default=2,
     )
     parser.add_argument(
         "--gradient_accumulation_steps",
@@ -226,8 +226,8 @@ def main():
         attn_implementation="moba",
         device_map={"": "cuda"} if torch.cuda.is_available() else "auto",
     )
-    total_params = sum(p.numel() for p in model.parameters()) / 1e6
-    print(f"[Model] Loaded. Total parameters: {total_params:.2f}M")
+    total_params = sum(p.numel() for p in model.parameters())
+    print(f"[Model] Loaded. Total parameters: {total_params / 1e6:.2f}M")
 
     # 3. Load and preprocess dataset
     print(f"[Data] Loading corpus from {args.data} ...")

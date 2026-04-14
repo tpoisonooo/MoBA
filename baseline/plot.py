@@ -103,7 +103,7 @@ fig, axes = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 
 axes[0].plot(steps, losses, color="steelblue", linewidth=1.2)
 axes[0].set_ylabel("Loss", fontsize=12)
-axes[0].set_title(f"Baseline: Qwen2.5-0.5B + MoBA ({args.title_suffix})", fontsize=13)
+axes[0].set_title(f"Baseline: {args.title_suffix}", fontsize=13)
 axes[0].grid(True, alpha=0.3)
 if summary["avg_loss"]:
     axes[0].axhline(summary["avg_loss"], color="orange", linestyle="--", label=f"Avg Loss={summary['avg_loss']:.3f}")
