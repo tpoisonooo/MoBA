@@ -236,6 +236,7 @@ def main():
         print("[Compile] Compiling model with torch.compile ...")
         model = torch.compile(model, mode="max-autotune-no-cudagraphs", fullgraph=False)
         print("[Compile] torch.compile applied.")
+    model.config.use_cache = False
     total_params = sum(p.numel() for p in model.parameters())
     print(f"[Model] Loaded. Total parameters: {total_params / 1e6:.2f}M")
 
