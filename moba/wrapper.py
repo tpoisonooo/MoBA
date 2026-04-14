@@ -80,5 +80,5 @@ def moba_layer(
         key = key.transpose(1, 2)
         value = value.transpose(1, 2)
         out = flash_attn_func(query, key, value, dropout, scaling, True)
-    # out = fa_to_hf(out, batch)
+    out = fa_to_hf(out, batch)
     return out, None
