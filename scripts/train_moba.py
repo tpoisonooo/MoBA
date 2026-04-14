@@ -129,6 +129,12 @@ def parse_args():
         default=148e12,
         help="Peak GPU FLOPS in BF16/FP16 dense mode. Default 148e12 for NVIDIA H20.",
     )
+    parser.add_argument(
+        "--torch_compile",
+        action="store_true",
+        default=False,
+        help="Compile the model with torch.compile to improve throughput",
+    )
     return parser.parse_args()
 
 
@@ -226,6 +232,10 @@ def main():
         attn_implementation="moba",
         device_map={"": "cuda"} if torch.cuda.is_available() else "auto",
     )
+    if args.torch_compile:
+        print("[Compile] Compiling model with torch.compile ...")
+        model = torch.compile(model, mode="max-autotune-no-cudagraphs", fullgraph=False)
+        print("[Compile] torch.compile applied.")
     total_params = sum(p.numel() for p in model.parameters())
     print(f"[Model] Loaded. Total parameters: {total_params / 1e6:.2f}M")
 
