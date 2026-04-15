@@ -1,0 +1,64 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[MoBA] Registered attn backend 'moba' (chunk_size=2048, topk=3)
+[Model] Loading /home/konghuanjun/Qwen2.5-3B-Instruct ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.48it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.89it/s]
+/home/konghuanjun/MoBA/scripts/train_moba.py:145: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `MFUTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(*args, **kwargs)
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[Compile] Compiling model with torch.compile ...
+[Compile] torch.compile applied (reduce-overhead).
+[Model] Loaded. Total parameters: 3085.94M
+[Data] Loading corpus from data/train/corpus.parquet ...
+[Data] Raw documents: 3489
+[Data] Packed training examples: 224 (block_size=4096)
+[Train] Starting training ...
+  0%|          | 0/84 [00:00<?, ?it/s]/opt/conda/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:1692: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+/opt/conda/lib/python3.12/site-packages/torch/_inductor/compile_fx.py:312: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+skipping cudagraphs due to mutated inputs (1 instances). Found from : 
+   File "/home/konghuanjun/MoBA/moba/moba_efficient.py", line 37, in torch_dynamo_resume_in_calc_chunks_at_32
+    chunk_sizes[cu_num_chunk[1:]] = batch_last_chunk_size
+
+skipping cudagraphs due to mutated inputs (1 instances). Found from : 
+   File "/home/konghuanjun/MoBA/moba/moba_efficient.py", line 44, in torch_dynamo_resume_in_calc_chunks_at_41
+    chunk_to_batch[cu_num_chunk[1:-1]] = 1
+
+skipping cudagraphs due to mutated inputs (1 instances). Found from : 
+   File "/home/konghuanjun/MoBA/moba/moba_efficient.py", line 55, in torch_dynamo_resume_in_calc_chunks_at_52
+    chunk_to_remain[chunk_to_remove] = False
+
+/opt/conda/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:1598: UserWarning: Dynamo does not know how to trace the builtin `flash_attn_2_cuda.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11_abi_1.varlen_fwd.` This function is either a Python builtin (e.g. _warnings.warn) or a third-party C/C++ Python extension (perhaps created with pybind).
+If it is a Python builtin, please file an issue on GitHub so the PyTorch team can add support for it and see the next case for a workaround.
+If it is a third-party C/C++ Python extension, please either wrap it into a PyTorch-understood custom operator (see https://pytorch.org/tutorials/advanced/custom_ops_landing_page.html for more details) or, if it is traceable, use `torch.compiler.allow_in_graph`.
+  torch._dynamo.utils.warn_once(explanation + "\n" + "\n".join(hints))
+/opt/conda/lib/python3.12/site-packages/torch/autograd/function.py:581: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1432.)
+  return super().apply(*args, **kwargs)  # type: ignore[misc]
+Traceback (most recent call last):
+  File "/home/konghuanjun/MoBA/scripts/train_moba.py", line 326, in <module>
+    main()
+  File "/home/konghuanjun/MoBA/scripts/train_moba.py", line 320, in main
+    trainer.train(resume_from_checkpoint=None)
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 2674, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/konghuanjun/MoBA/scripts/train_moba.py", line 155, in training_step
+    loss = super().training_step(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 4071, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "/opt/conda/lib/python3.12/site-packages/accelerate/accelerator.py", line 2838, in backward
+    loss.backward(**kwargs)
+  File "/opt/conda/lib/python3.12/site-packages/torch/_tensor.py", line 625, in backward
+    torch.autograd.backward(
+  File "/opt/conda/lib/python3.12/site-packages/torch/autograd/__init__.py", line 354, in backward
+    _engine_run_backward(
+  File "/opt/conda/lib/python3.12/site-packages/torch/autograd/graph.py", line 841, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: accessing tensor output of CUDAGraphs that has been overwritten by a subsequent run. Stack trace: File "/opt/conda/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 201, in forward
+    return self.weight * hidden_states.to(input_dtype). To prevent overwriting, clone the tensor outside of torch.compile() or call torch.compiler.cudagraph_mark_step_begin() before each model invocation.
+  0%|          | 0/84 [00:27<?, ?it/s]

@@ -1,0 +1,358 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[MoBA] Registered attn backend 'moba' (chunk_size=2048, topk=3)
+[Liger] Applied Liger kernel patches to Qwen2 model
+[Model] Loading /home/konghuanjun/Qwen2.5-3B-Instruct ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.85it/s]
+/home/konghuanjun/MoBA/scripts/train_moba.py:145: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `MFUTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(*args, **kwargs)
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[Model] Loaded. Total parameters: 3085.94M
+[Data] Loading corpus from data/train/corpus.parquet ...
+[Data] Raw documents: 3489
+[Data] Packed training examples: 224 (block_size=4096)
+[Train] Starting training ...
+  0%|          | 0/84 [00:00<?, ?it/s]/home/konghuanjun/MoBA/moba/moba_efficient.py:133: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1432.)
+  max_lse_1d = max_lse_1d.index_reduce(
+  1%|          | 1/84 [00:09<13:45,  9.95s/it]  2%|▏         | 2/84 [00:17<11:30,  8.42s/it]  4%|▎         | 3/84 [00:24<10:36,  7.86s/it]  5%|▍         | 4/84 [00:31<10:07,  7.60s/it]  6%|▌         | 5/84 [00:38<09:48,  7.45s/it]  7%|▋         | 6/84 [00:46<09:34,  7.36s/it]  8%|▊         | 7/84 [00:53<09:22,  7.31s/it] 10%|▉         | 8/84 [01:00<09:12,  7.28s/it] 11%|█         | 9/84 [01:07<09:03,  7.25s/it] 12%|█▏        | 10/84 [01:14<08:55,  7.23s/it]                                                12%|█▏        | 10/84 [01:14<08:55,  7.23s/it] 13%|█▎        | 11/84 [01:22<08:46,  7.22s/it] 14%|█▍        | 12/84 [01:29<08:39,  7.21s/it] 15%|█▌        | 13/84 [01:36<08:31,  7.20s/it] 17%|█▋        | 14/84 [01:43<08:24,  7.20s/it] 18%|█▊        | 15/84 [01:50<08:16,  7.20s/it] 19%|█▉        | 16/84 [01:58<08:09,  7.20s/it] 20%|██        | 17/84 [02:05<08:02,  7.20s/it] 21%|██▏       | 18/84 [02:12<07:54,  7.19s/it] 23%|██▎       | 19/84 [02:19<07:47,  7.19s/it] 24%|██▍       | 20/84 [02:26<07:40,  7.19s/it]                                                24%|██▍       | 20/84 [02:26<07:40,  7.19s/it] 25%|██▌       | 21/84 [02:33<07:33,  7.19s/it] 26%|██▌       | 22/84 [02:41<07:26,  7.19s/it] 27%|██▋       | 23/84 [02:48<07:18,  7.19s/it] 29%|██▊       | 24/84 [02:55<07:11,  7.19s/it] 30%|██▉       | 25/84 [03:02<07:04,  7.19s/it] 31%|███       | 26/84 [03:09<06:57,  7.19s/it] 32%|███▏      | 27/84 [03:17<06:49,  7.19s/it] 33%|███▎      | 28/84 [03:24<06:43,  7.20s/it][MFU] step=   1 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=   1 time=1932.9ms throughput=   4238 tok/s MFU=53.02%
+[MFU] step=   1 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=   1 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=   2 time=1761.0ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=   2 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=   2 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=   2 time=1768.1ms throughput=   4633 tok/s MFU=57.96%
+[MFU] step=   3 time=1761.2ms throughput=   4651 tok/s MFU=58.19%
+[MFU] step=   3 time=1768.5ms throughput=   4632 tok/s MFU=57.95%
+[MFU] step=   3 time=1767.6ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=   3 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=   4 time=1762.0ms throughput=   4649 tok/s MFU=58.16%
+[MFU] step=   4 time=1767.6ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=   4 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=   4 time=1767.7ms throughput=   4634 tok/s MFU=57.98%
+[MFU] step=   5 time=1761.3ms throughput=   4651 tok/s MFU=58.19%
+[MFU] step=   5 time=1767.2ms throughput=   4636 tok/s MFU=57.99%
+[MFU] step=   5 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=   5 time=1767.5ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=   6 time=1761.0ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=   6 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=   6 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=   6 time=1768.0ms throughput=   4633 tok/s MFU=57.97%
+[MFU] step=   7 time=1761.0ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=   7 time=1768.2ms throughput=   4633 tok/s MFU=57.96%
+[MFU] step=   7 time=1768.9ms throughput=   4631 tok/s MFU=57.94%
+[MFU] step=   7 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=   8 time=1762.4ms throughput=   4648 tok/s MFU=58.15%
+[MFU] step=   8 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=   8 time=1767.6ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=   8 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=   9 time=1760.4ms throughput=   4653 tok/s MFU=58.22%
+[MFU] step=   9 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=   9 time=1767.4ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=   9 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+{'loss': 13.1484, 'grad_norm': 1184.0, 'learning_rate': 1e-05, 'epoch': 0.36}
+[MFU] step=  10 time=1761.7ms throughput=   4650 tok/s MFU=58.17%
+[MFU] step=  10 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  10 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  10 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  11 time=1759.9ms throughput=   4655 tok/s MFU=58.23%
+[MFU] step=  11 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  11 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  11 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  12 time=1760.5ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  12 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  12 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  12 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  13 time=1761.7ms throughput=   4650 tok/s MFU=58.18%
+[MFU] step=  13 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  13 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  13 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  14 time=1760.9ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  14 time=1768.3ms throughput=   4633 tok/s MFU=57.96%
+[MFU] step=  14 time=1766.5ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  14 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  15 time=1761.3ms throughput=   4651 tok/s MFU=58.19%
+[MFU] step=  15 time=1767.4ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  15 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  15 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  16 time=1761.8ms throughput=   4650 tok/s MFU=58.17%
+[MFU] step=  16 time=1767.8ms throughput=   4634 tok/s MFU=57.98%
+[MFU] step=  16 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  16 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  17 time=1760.4ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  17 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  17 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  17 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  18 time=1761.6ms throughput=   4650 tok/s MFU=58.18%
+[MFU] step=  18 time=1766.4ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  18 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  18 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  19 time=1760.3ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  19 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  19 time=1769.7ms throughput=   4629 tok/s MFU=57.91%
+[MFU] step=  19 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+{'loss': 10.2747, 'grad_norm': 648.0, 'learning_rate': 9.567727288213005e-06, 'epoch': 0.71}
+[MFU] step=  20 time=1760.9ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  20 time=1770.6ms throughput=   4627 tok/s MFU=57.88%
+[MFU] step=  20 time=1767.5ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=  20 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  21 time=1761.2ms throughput=   4651 tok/s MFU=58.19%
+[MFU] step=  21 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  21 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  21 time=1768.3ms throughput=   4633 tok/s MFU=57.96%
+[MFU] step=  22 time=1761.8ms throughput=   4650 tok/s MFU=58.17%
+[MFU] step=  22 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  22 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  22 time=1767.6ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=  23 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  23 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  23 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  23 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  24 time=1760.3ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  24 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  24 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  24 time=1767.4ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  25 time=1760.1ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  25 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  25 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  25 time=1767.4ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  26 time=1760.1ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  26 time=1767.4ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  26 time=1767.6ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=  26 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  27 time=1760.2ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  27 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  27 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  27 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+ 35%|███▍      | 29/84 [03:31<06:35,  7.20s/it] 36%|███▌      | 30/84 [03:38<06:28,  7.19s/it]                                                36%|███▌      | 30/84 [03:38<06:28,  7.19s/it] 37%|███▋      | 31/84 [03:45<06:21,  7.19s/it] 38%|███▊      | 32/84 [03:53<06:14,  7.19s/it] 39%|███▉      | 33/84 [04:00<06:06,  7.19s/it] 40%|████      | 34/84 [04:07<05:59,  7.19s/it] 42%|████▏     | 35/84 [04:14<05:52,  7.19s/it] 43%|████▎     | 36/84 [04:21<05:45,  7.19s/it] 44%|████▍     | 37/84 [04:29<05:37,  7.19s/it] 45%|████▌     | 38/84 [04:36<05:30,  7.19s/it] 46%|████▋     | 39/84 [04:43<05:23,  7.20s/it] 48%|████▊     | 40/84 [04:50<05:16,  7.20s/it]                                                48%|████▊     | 40/84 [04:50<05:16,  7.20s/it] 49%|████▉     | 41/84 [04:57<05:09,  7.20s/it] 50%|█████     | 42/84 [05:05<05:02,  7.20s/it] 51%|█████     | 43/84 [05:12<04:55,  7.20s/it] 52%|█████▏    | 44/84 [05:19<04:47,  7.19s/it] 54%|█████▎    | 45/84 [05:26<04:40,  7.19s/it] 55%|█████▍    | 46/84 [05:33<04:33,  7.19s/it] 56%|█████▌    | 47/84 [05:40<04:26,  7.19s/it] 57%|█████▋    | 48/84 [05:48<04:18,  7.19s/it] 58%|█████▊    | 49/84 [05:55<04:11,  7.19s/it] 60%|█████▉    | 50/84 [06:02<04:04,  7.19s/it]                                                60%|█████▉    | 50/84 [06:02<04:04,  7.19s/it] 61%|██████    | 51/84 [06:09<03:57,  7.19s/it] 62%|██████▏   | 52/84 [06:16<03:50,  7.19s/it] 63%|██████▎   | 53/84 [06:24<03:42,  7.19s/it] 64%|██████▍   | 54/84 [06:31<03:35,  7.19s/it] 65%|██████▌   | 55/84 [06:38<03:28,  7.19s/it] 67%|██████▋   | 56/84 [06:45<03:21,  7.20s/it][MFU] step=  28 time=1765.0ms throughput=   4641 tok/s MFU=58.07%
+[MFU] step=  28 time=1766.1ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  28 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  28 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  29 time=1760.6ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  29 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  29 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  29 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+{'loss': 9.0019, 'grad_norm': 270.0, 'learning_rate': 8.345653031794292e-06, 'epoch': 1.07}
+[MFU] step=  30 time=1761.0ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  30 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  30 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  30 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  31 time=1760.2ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  31 time=1766.4ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  31 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  31 time=1768.5ms throughput=   4632 tok/s MFU=57.95%
+[MFU] step=  32 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  32 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  32 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  32 time=1766.1ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  33 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  33 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  33 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  33 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  34 time=1761.9ms throughput=   4650 tok/s MFU=58.17%
+[MFU] step=  34 time=1767.2ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  34 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  34 time=1766.5ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  35 time=1760.4ms throughput=   4653 tok/s MFU=58.22%
+[MFU] step=  35 time=1765.9ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  35 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  35 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  36 time=1760.3ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  36 time=1766.4ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  36 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  36 time=1769.6ms throughput=   4629 tok/s MFU=57.92%
+[MFU] step=  37 time=1760.1ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  37 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  37 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  37 time=1772.3ms throughput=   4622 tok/s MFU=57.83%
+[MFU] step=  38 time=1762.4ms throughput=   4648 tok/s MFU=58.15%
+[MFU] step=  38 time=1774.6ms throughput=   4616 tok/s MFU=57.75%
+[MFU] step=  38 time=1769.7ms throughput=   4629 tok/s MFU=57.91%
+[MFU] step=  38 time=1770.2ms throughput=   4628 tok/s MFU=57.89%
+[MFU] step=  39 time=1762.8ms throughput=   4647 tok/s MFU=58.14%
+[MFU] step=  39 time=1769.9ms throughput=   4628 tok/s MFU=57.90%
+[MFU] step=  39 time=1768.5ms throughput=   4632 tok/s MFU=57.95%
+[MFU] step=  39 time=1769.9ms throughput=   4628 tok/s MFU=57.90%
+{'loss': 8.4938, 'grad_norm': 235.0, 'learning_rate': 6.545084971874738e-06, 'epoch': 1.43}
+[MFU] step=  40 time=1765.3ms throughput=   4641 tok/s MFU=58.06%
+[MFU] step=  40 time=1768.9ms throughput=   4631 tok/s MFU=57.94%
+[MFU] step=  40 time=1772.5ms throughput=   4622 tok/s MFU=57.82%
+[MFU] step=  40 time=1769.7ms throughput=   4629 tok/s MFU=57.91%
+[MFU] step=  41 time=1762.6ms throughput=   4648 tok/s MFU=58.14%
+[MFU] step=  41 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  41 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  41 time=1766.5ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  42 time=1761.1ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  42 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  42 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  42 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  43 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  43 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  43 time=1766.4ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  43 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  44 time=1760.1ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  44 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  44 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  44 time=1765.7ms throughput=   4640 tok/s MFU=58.04%
+[MFU] step=  45 time=1761.7ms throughput=   4650 tok/s MFU=58.18%
+[MFU] step=  45 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  45 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  45 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  46 time=1760.9ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  46 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  46 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  46 time=1765.7ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  47 time=1761.1ms throughput=   4652 tok/s MFU=58.19%
+[MFU] step=  47 time=1765.6ms throughput=   4640 tok/s MFU=58.05%
+[MFU] step=  47 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  47 time=1767.6ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=  48 time=1762.9ms throughput=   4647 tok/s MFU=58.13%
+[MFU] step=  48 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  48 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  48 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  49 time=1761.4ms throughput=   4651 tok/s MFU=58.19%
+[MFU] step=  49 time=1767.4ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  49 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  49 time=1767.7ms throughput=   4634 tok/s MFU=57.98%
+{'loss': 8.3131, 'grad_norm': 144.0, 'learning_rate': 4.477357683661734e-06, 'epoch': 1.79}
+[MFU] step=  50 time=1762.0ms throughput=   4649 tok/s MFU=58.17%
+[MFU] step=  50 time=1766.4ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  50 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  50 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  51 time=1761.5ms throughput=   4651 tok/s MFU=58.18%
+[MFU] step=  51 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  51 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  51 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  52 time=1761.2ms throughput=   4651 tok/s MFU=58.19%
+[MFU] step=  52 time=1765.6ms throughput=   4640 tok/s MFU=58.05%
+[MFU] step=  52 time=1766.1ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  52 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  53 time=1759.6ms throughput=   4656 tok/s MFU=58.24%
+[MFU] step=  53 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  53 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  53 time=1765.6ms throughput=   4640 tok/s MFU=58.04%
+[MFU] step=  54 time=1760.0ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  54 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  54 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  54 time=1766.1ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  55 time=1760.5ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  55 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  55 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  55 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+ 68%|██████▊   | 57/84 [06:52<03:14,  7.20s/it] 69%|██████▉   | 58/84 [07:00<03:07,  7.20s/it] 70%|███████   | 59/84 [07:07<02:59,  7.19s/it] 71%|███████▏  | 60/84 [07:14<02:52,  7.19s/it]                                                71%|███████▏  | 60/84 [07:14<02:52,  7.19s/it] 73%|███████▎  | 61/84 [07:21<02:45,  7.19s/it] 74%|███████▍  | 62/84 [07:28<02:38,  7.19s/it] 75%|███████▌  | 63/84 [07:36<02:31,  7.19s/it] 76%|███████▌  | 64/84 [07:43<02:23,  7.19s/it] 77%|███████▋  | 65/84 [07:50<02:16,  7.19s/it] 79%|███████▊  | 66/84 [07:57<02:09,  7.19s/it] 80%|███████▉  | 67/84 [08:04<02:02,  7.19s/it] 81%|████████  | 68/84 [08:12<01:55,  7.19s/it] 82%|████████▏ | 69/84 [08:19<01:47,  7.19s/it] 83%|████████▎ | 70/84 [08:26<01:40,  7.19s/it]                                                83%|████████▎ | 70/84 [08:26<01:40,  7.19s/it] 85%|████████▍ | 71/84 [08:33<01:33,  7.19s/it] 86%|████████▌ | 72/84 [08:40<01:26,  7.19s/it] 87%|████████▋ | 73/84 [08:47<01:19,  7.19s/it] 88%|████████▊ | 74/84 [08:55<01:11,  7.19s/it] 89%|████████▉ | 75/84 [09:02<01:04,  7.19s/it] 90%|█████████ | 76/84 [09:09<00:57,  7.19s/it] 92%|█████████▏| 77/84 [09:16<00:50,  7.19s/it] 93%|█████████▎| 78/84 [09:23<00:43,  7.19s/it] 94%|█████████▍| 79/84 [09:31<00:35,  7.19s/it] 95%|█████████▌| 80/84 [09:38<00:28,  7.19s/it]                                                95%|█████████▌| 80/84 [09:38<00:28,  7.19s/it] 96%|█████████▋| 81/84 [09:45<00:21,  7.19s/it] 98%|█████████▊| 82/84 [09:52<00:14,  7.19s/it] 99%|█████████▉| 83/84 [09:59<00:07,  7.19s/it]100%|██████████| 84/84 [10:07<00:00,  7.20s/it]                                               100%|██████████| 84/84 [10:07<00:00,  7.20s/it]100%|██████████| 84/84 [10:07<00:00,  7.23s/it]
+[MFU] step=  56 time=1764.6ms throughput=   4642 tok/s MFU=58.08%
+[MFU] step=  56 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  56 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  56 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  57 time=1761.4ms throughput=   4651 tok/s MFU=58.18%
+[MFU] step=  57 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  57 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  57 time=1767.3ms throughput=   4635 tok/s MFU=57.99%
+[MFU] step=  58 time=1760.6ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  58 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  58 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  58 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  59 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  59 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  59 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  59 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+{'loss': 8.2959, 'grad_norm': 193.0, 'learning_rate': 2.5000000000000015e-06, 'epoch': 2.14}
+[MFU] step=  60 time=1763.1ms throughput=   4646 tok/s MFU=58.13%
+[MFU] step=  60 time=1767.7ms throughput=   4634 tok/s MFU=57.98%
+[MFU] step=  60 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  60 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  61 time=1761.6ms throughput=   4650 tok/s MFU=58.18%
+[MFU] step=  61 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  61 time=1766.2ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  61 time=1766.1ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  62 time=1760.8ms throughput=   4652 tok/s MFU=58.21%
+[MFU] step=  62 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  62 time=1767.7ms throughput=   4634 tok/s MFU=57.98%
+[MFU] step=  62 time=1766.5ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  63 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  63 time=1765.3ms throughput=   4641 tok/s MFU=58.06%
+[MFU] step=  63 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  63 time=1765.7ms throughput=   4640 tok/s MFU=58.04%
+[MFU] step=  64 time=1760.2ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  64 time=1765.6ms throughput=   4640 tok/s MFU=58.04%
+[MFU] step=  64 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  64 time=1764.7ms throughput=   4642 tok/s MFU=58.08%
+[MFU] step=  65 time=1761.9ms throughput=   4650 tok/s MFU=58.17%
+[MFU] step=  65 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  65 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  65 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  66 time=1760.2ms throughput=   4654 tok/s MFU=58.23%
+[MFU] step=  66 time=1765.7ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  66 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  66 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  67 time=1760.3ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  67 time=1766.6ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  67 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  67 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  68 time=1760.8ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  68 time=1765.5ms throughput=   4640 tok/s MFU=58.05%
+[MFU] step=  68 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  68 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  69 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  69 time=1765.3ms throughput=   4641 tok/s MFU=58.06%
+[MFU] step=  69 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  69 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+{'loss': 8.2243, 'grad_norm': 132.0, 'learning_rate': 9.549150281252633e-07, 'epoch': 2.5}
+[MFU] step=  70 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  70 time=1765.9ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  70 time=1765.6ms throughput=   4640 tok/s MFU=58.05%
+[MFU] step=  70 time=1766.3ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  71 time=1761.1ms throughput=   4652 tok/s MFU=58.20%
+[MFU] step=  71 time=1765.6ms throughput=   4640 tok/s MFU=58.05%
+[MFU] step=  71 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  71 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  72 time=1759.5ms throughput=   4656 tok/s MFU=58.25%
+[MFU] step=  72 time=1766.1ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  72 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  72 time=1765.8ms throughput=   4639 tok/s MFU=58.04%
+[MFU] step=  73 time=1760.6ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  73 time=1766.9ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  73 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  73 time=1768.3ms throughput=   4633 tok/s MFU=57.96%
+[MFU] step=  74 time=1763.3ms throughput=   4646 tok/s MFU=58.12%
+[MFU] step=  74 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  74 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  74 time=1766.6ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  75 time=1761.8ms throughput=   4650 tok/s MFU=58.17%
+[MFU] step=  75 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  75 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  75 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  76 time=1763.5ms throughput=   4645 tok/s MFU=58.11%
+[MFU] step=  76 time=1767.2ms throughput=   4636 tok/s MFU=57.99%
+[MFU] step=  76 time=1767.2ms throughput=   4636 tok/s MFU=57.99%
+[MFU] step=  76 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  77 time=1762.9ms throughput=   4647 tok/s MFU=58.13%
+[MFU] step=  77 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  77 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  77 time=1767.1ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  78 time=1761.5ms throughput=   4651 tok/s MFU=58.18%
+[MFU] step=  78 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  78 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  78 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  79 time=1760.6ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  79 time=1766.1ms throughput=   4638 tok/s MFU=58.03%
+[MFU] step=  79 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  79 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+{'loss': 8.2217, 'grad_norm': 190.0, 'learning_rate': 1.0926199633097156e-07, 'epoch': 2.86}
+[MFU] step=  80 time=1760.5ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  80 time=1766.0ms throughput=   4639 tok/s MFU=58.03%
+[MFU] step=  80 time=1765.4ms throughput=   4640 tok/s MFU=58.05%
+[MFU] step=  80 time=1766.7ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  81 time=1760.4ms throughput=   4654 tok/s MFU=58.22%
+[MFU] step=  81 time=1766.4ms throughput=   4638 tok/s MFU=58.02%
+[MFU] step=  81 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  81 time=1767.5ms throughput=   4635 tok/s MFU=57.98%
+[MFU] step=  82 time=1761.4ms throughput=   4651 tok/s MFU=58.18%
+[MFU] step=  82 time=1767.0ms throughput=   4636 tok/s MFU=58.00%
+[MFU] step=  82 time=1766.5ms throughput=   4637 tok/s MFU=58.02%
+[MFU] step=  82 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  83 time=1760.7ms throughput=   4653 tok/s MFU=58.21%
+[MFU] step=  83 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  83 time=1766.8ms throughput=   4637 tok/s MFU=58.01%
+[MFU] step=  83 time=1767.5ms throughput=   4635 tok/s MFU=57.98%
+{'train_runtime': 607.2228, 'train_samples_per_second': 1.107, 'train_steps_per_second': 0.138, 'train_loss': 9.196843873886834, 'epoch': 3.0}
+[Train] Done. No checkpoints or final model were saved (save_strategy='no').

@@ -1,0 +1,443 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[MoBA] Registered attn backend 'moba' (chunk_size=2048, topk=3)
+[Model] Loading /home/konghuanjun/Qwen2.5-3B-Instruct ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.82it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+/home/konghuanjun/MoBA/scripts/train_moba.py:145: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `MFUTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(*args, **kwargs)
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+[Compile] Compiling model with torch.compile ...
+[Compile] torch.compile applied.
+[Model] Loaded. Total parameters: 3085.94M
+[Data] Loading corpus from data/train/corpus.parquet ...
+[Data] Raw documents: 3489
+[Data] Packed training examples: 224 (block_size=4096)
+[Train] Starting training ...
+  0%|          | 0/84 [00:00<?, ?it/s]/opt/conda/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:1692: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS="+dynamo" for a DEBUG stack trace.
+  torch._dynamo.utils.warn_once(msg)
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 19, "best_kernel": "triton_mm_11", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 1.9375360012054443, "best_triton_pos": 0}
+AUTOTUNE addmm(32768x2048, 32768x2048, 2048x2048)
+strides: [0, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  triton_mm_11 1.9375 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_6 1.9376 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_16 1.9389 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_14 1.9427 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_9 1.9436 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_17 1.9438 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_13 1.9441 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_10 1.9464 ms 99.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_7 1.9517 ms 99.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  bias_addmm 1.9777 ms 98.0% 
+SingleProcess AUTOTUNE benchmarking takes 1.0010 seconds and 0.6365 seconds precompiling for 21 choices
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 19, "best_kernel": "bias_addmm", "best_time": 0.25571200251579285, "best_triton_pos": 1, "best_triton_time": 0.25654399394989014, "best_triton_kernel": "triton_mm_26", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8"}
+AUTOTUNE addmm(32768x256, 32768x2048, 2048x256)
+strides: [0, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2557 ms 100.0% 
+  triton_mm_26 0.2565 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_25 0.2601 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_32 0.2634 ms 97.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_36 0.2636 ms 97.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_33 0.2639 ms 96.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_35 0.2640 ms 96.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_30 0.2641 ms 96.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_29 0.2644 ms 96.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_28 0.2647 ms 96.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7235 seconds and 0.0002 seconds precompiling for 21 choices
+Autotune Choices Stats:
+{"num_choices": 18, "num_triton_choices": 17, "best_kernel": "triton_bmm_68", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.04620800167322159, "best_triton_pos": 0}
+AUTOTUNE bmm(16x8x128, 16x128x32768)
+strides: [128, 2048, 1], [128, 1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_bmm_68 0.0462 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  bmm 0.0473 ms 97.7% 
+  triton_bmm_64 0.0499 ms 92.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_bmm_65 0.0586 ms 78.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_bmm_69 0.0591 ms 78.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_bmm_66 0.0599 ms 77.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_bmm_70 0.0601 ms 76.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_bmm_58 0.0608 ms 76.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=2
+  triton_bmm_61 0.0610 ms 75.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_bmm_71 0.0611 ms 75.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.2760 seconds and 0.1875 seconds precompiling for 18 choices
+/opt/conda/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:1598: UserWarning: Dynamo does not know how to trace the builtin `flash_attn_2_cuda.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11_abi_1.varlen_fwd.` This function is either a Python builtin (e.g. _warnings.warn) or a third-party C/C++ Python extension (perhaps created with pybind).
+If it is a Python builtin, please file an issue on GitHub so the PyTorch team can add support for it and see the next case for a workaround.
+If it is a third-party C/C++ Python extension, please either wrap it into a PyTorch-understood custom operator (see https://pytorch.org/tutorials/advanced/custom_ops_landing_page.html for more details) or, if it is traceable, use `torch.compiler.allow_in_graph`.
+  torch._dynamo.utils.warn_once(explanation + "\n" + "\n".join(hints))
+/opt/conda/lib/python3.12/site-packages/torch/autograd/function.py:581: UserWarning: index_reduce() is in beta and the API may change at any time. (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/native/cuda/Indexing.cu:1432.)
+  return super().apply(*args, **kwargs)  # type: ignore[misc]
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "triton_mm_85", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 1.9387520551681519, "best_triton_pos": 0}
+AUTOTUNE mm(32768x2048, 2048x2048)
+strides: [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_85 1.9388 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_80 1.9404 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_87 1.9407 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_83 1.9408 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_88 1.9432 ms 99.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_90 1.9444 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_91 1.9452 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_81 1.9466 ms 99.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_84 1.9473 ms 99.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  mm 1.9792 ms 98.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.8858 seconds and 0.3132 seconds precompiling for 20 choices
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "triton_mm_128", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 10.308768272399902, "best_triton_pos": 0}
+AUTOTUNE mm(32768x2048, 2048x11008)
+strides: [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_128 10.3088 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_129 10.3193 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_126 10.3415 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_125 10.3433 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_121 10.3435 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_123 10.3444 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_118 10.3676 ms 99.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_122 10.3724 ms 99.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_119 10.4471 ms 98.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  mm 10.5525 ms 97.7% 
+SingleProcess AUTOTUNE benchmarking takes 2.1163 seconds and 0.4506 seconds precompiling for 20 choices
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "triton_mm_140", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 10.388799667358398, "best_triton_pos": 0}
+AUTOTUNE mm(32768x11008, 11008x2048)
+strides: [11008, 1], [1, 11008]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_140 10.3888 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_142 10.3940 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_137 10.3992 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_138 10.3993 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_148 10.3997 ms 99.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_145 10.4159 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_147 10.4257 ms 99.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_144 10.4279 ms 99.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_141 10.4404 ms 99.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_149 10.5056 ms 98.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 2.0821 seconds and 0.0002 seconds precompiling for 20 choices
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.105000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.106000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.107000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.108000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.109000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.110000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Runtime error during autotuning: 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA error: an illegal memory access was encountered
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Either error in template or triton bug.
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] . 
+E0414 12:19:07.111000 28938 site-packages/torch/_inductor/select_algorithm.py:2967] [39/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "mm", "best_time": 143.26425170898438, "best_triton_pos": 1, "best_triton_time": Infinity, "best_triton_kernel": "triton_mm_150", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=1, num_warps=2"}
+AUTOTUNE mm(32768x2048, 2048x151936)
+strides: [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 143.2643 ms 100.0% 
+  triton_mm_150 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=1, num_warps=2
+  triton_mm_151 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_152 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_153 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_154 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_155 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_156 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_157 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_158 inf ms 0.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.4416 seconds and 0.3441 seconds precompiling for 20 choices
+Traceback (most recent call last):
+  File "/home/konghuanjun/MoBA/scripts/train_moba.py", line 326, in <module>
+    main()
+  File "/home/konghuanjun/MoBA/scripts/train_moba.py", line 320, in main
+    trainer.train(resume_from_checkpoint=None)
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 2674, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/konghuanjun/MoBA/scripts/train_moba.py", line 155, in training_step
+    loss = super().training_step(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 4020, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/trainer.py", line 4110, in compute_loss
+    outputs = model(**inputs)
+              ^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 414, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/accelerate/utils/operations.py", line 823, in forward
+    return model_forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/accelerate/utils/operations.py", line 811, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 832, in compile_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 449, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1875, in __call__
+    result = self._torchdynamo_orig_backend(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1625, in __call__
+    result = self._inner_convert(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 688, in __call__
+    result = _compile(
+             ^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1495, in _compile
+    raise InternalTorchDynamoError(
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1434, in _compile
+    guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_utils_internal.py", line 92, in wrapper_function
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1117, in compile_inner
+    return _compile_inner(code, one_graph, hooks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1151, in _compile_inner
+    dynamo_output = compile_frame(
+                    ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1032, in compile_frame
+    bytecode, tracer_output = transform_code_object(code, transform)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1592, in transform_code_object
+    tracer_output = transformations(instructions, code_options)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1004, in transform
+    tracer_output = trace_frame(
+                    ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 333, in _fn
+    torch.cuda.set_rng_state(cuda_rng_state)
+  File "/opt/conda/lib/python3.12/site-packages/torch/cuda/random.py", line 79, in set_rng_state
+    _lazy_call(cb)
+  File "/opt/conda/lib/python3.12/site-packages/torch/cuda/__init__.py", line 341, in _lazy_call
+    callable()
+  File "/opt/conda/lib/python3.12/site-packages/torch/cuda/random.py", line 77, in cb
+    default_generator.set_state(new_state)
+torch._dynamo.exc.InternalTorchDynamoError: AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+  0%|          | 0/84 [00:47<?, ?it/s]
