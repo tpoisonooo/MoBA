@@ -2,10 +2,10 @@
 
 import torch
 
-from flash_attn import flash_attn_varlen_func
-from flash_attn.flash_attn_interface import (
-    _flash_attn_varlen_forward,
-    _flash_attn_varlen_backward,
+from flash_attn.cute import flash_attn_varlen_func
+from flash_attn.cute.interface import (
+    _flash_attn_fwd,
+    _flash_attn_bwd,
 )
 from functools import lru_cache
 from einops import rearrange
@@ -86,23 +86,20 @@ class MixedAttention(torch.autograd.Function):
         ctx.softmax_scale = softmax_scale = q.shape[-1] ** (-0.5)
 
         # self attn
-        _, _, _, _, self_attn_out_sh, self_attn_lse_hs, _, _ = (
-            _flash_attn_varlen_forward(
-                q=q,
-                k=k,
-                v=v,
-                cu_seqlens_q=self_attn_cu_seqlen,
-                cu_seqlens_k=self_attn_cu_seqlen,
-                max_seqlen_q=max_seqlen,
-                max_seqlen_k=max_seqlen,
-                softmax_scale=softmax_scale,
-                causal=True,
-                dropout_p=0.0,
-            )
+        self_attn_out_sh, self_attn_lse_hs = _flash_attn_fwd(
+            q=q,
+            k=k,
+            v=v,
+            cu_seqlens_q=self_attn_cu_seqlen,
+            cu_seqlens_k=self_attn_cu_seqlen,
+            max_seqlen_q=max_seqlen,
+            max_seqlen_k=max_seqlen,
+            softmax_scale=softmax_scale,
+            causal=True,
         )
 
         # moba attn
-        _, _, _, _, moba_attn_out, moba_attn_lse_hs, _, _ = _flash_attn_varlen_forward(
+        moba_attn_out, moba_attn_lse_hs = _flash_attn_fwd(
             q=moba_q,
             k=moba_kv[:, 0],
             v=moba_kv[:, 1],
@@ -112,7 +109,6 @@ class MixedAttention(torch.autograd.Function):
             max_seqlen_k=moba_chunk_size,
             softmax_scale=softmax_scale,
             causal=False,
-            dropout_p=0.0,
         )
 
         # convert lse shape hs -> sh ( follow the legacy mix attn logic )
@@ -205,26 +201,19 @@ class MixedAttention(torch.autograd.Function):
 
         d_output = d_output.contiguous()
 
-        dq, dk, dv, _ = _flash_attn_varlen_backward(
-            dout=d_output,
+        dq, dk, dv = _flash_attn_bwd(
             q=q,
             k=k,
             v=v,
             out=output,
-            softmax_lse=mixed_attn_vlse_sh.t().contiguous(),
-            dq=None,
-            dk=None,
-            dv=None,
+            dout=d_output,
+            lse=mixed_attn_vlse_sh.t().contiguous(),
+            softmax_scale=softmax_scale,
+            causal=True,
             cu_seqlens_q=self_attn_cu_seqlen,
             cu_seqlens_k=self_attn_cu_seqlen,
             max_seqlen_q=max_seqlen,
             max_seqlen_k=max_seqlen,
-            softmax_scale=softmax_scale,
-            causal=True,
-            dropout_p=0.0,
-            window_size=(-1, -1),
-            softcap=0.0,
-            alibi_slopes=None,
             deterministic=True,
         )
 
@@ -240,26 +229,19 @@ class MixedAttention(torch.autograd.Function):
             mixed_attn_vlse_sh.view(-1).index_select(0, moba_q_sh_indices).view(1, -1)
         )
 
-        dmq, dmk, dmv, _ = _flash_attn_varlen_backward(
-            dout=d_moba_output,
+        dmq, dmk, dmv = _flash_attn_bwd(
             q=moba_q,
             k=moba_kv[:, 0],
             v=moba_kv[:, 1],
             out=moba_output,
-            softmax_lse=mixed_attn_vlse,
-            dq=None,
-            dk=None,
-            dv=None,
+            dout=d_moba_output,
+            lse=mixed_attn_vlse,
+            softmax_scale=softmax_scale,
+            causal=False,
             cu_seqlens_q=moba_cu_seqlen_q,
             cu_seqlens_k=moba_cu_seqlen_kv,
             max_seqlen_q=max_seqlen,
             max_seqlen_k=moba_chunk_size,
-            softmax_scale=softmax_scale,
-            causal=False,
-            dropout_p=0.0,
-            window_size=(-1, -1),
-            softcap=0.0,
-            alibi_slopes=None,
             deterministic=True,
         )
 
@@ -316,9 +298,15 @@ def moba_attn_varlen(
 
     # corner case: if no moba attn needed, just return self attn
     if not need_moba_attn:
-        return flash_attn_varlen_func(
-            q, k, v, cu_seqlens, cu_seqlens, max_seqlen, max_seqlen, causal=True
+        out, _ = flash_attn_varlen_func(
+            q, k, v,
+            cu_seqlens_q=cu_seqlens,
+            cu_seqlens_k=cu_seqlens,
+            max_seqlen_q=max_seqlen,
+            max_seqlen_k=max_seqlen,
+            causal=True,
         )
+        return out
 
     self_attn_cu_seqlen = cu_chunk
 

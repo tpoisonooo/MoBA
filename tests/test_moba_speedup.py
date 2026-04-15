@@ -1,7 +1,7 @@
 import torch
 import random
 import time
-from flash_attn import flash_attn_varlen_func
+from flash_attn.cute import flash_attn_varlen_func
 from moba.moba_efficient import moba_attn_varlen
 
 
@@ -47,13 +47,13 @@ def test_attn_varlen_moba_speed(batch, head, seqlen, head_dim, moba_chunk_size, 
 
     # Warmup
     for _ in range(warmup_iters):
-        o = flash_attn_varlen_func(q, k, v, cu_seqlen, cu_seqlen, max_seqlen, max_seqlen, causal=True)
+        o = flash_attn_varlen_func(q, k, v, cu_seqlens_q=cu_seqlen, cu_seqlens_k=cu_seqlen, max_seqlen_q=max_seqlen, max_seqlen_k=max_seqlen, causal=True)
         torch.autograd.backward(o, vo_grad)
     
     torch.cuda.synchronize()
     start_flash = time.perf_counter()
     for _ in range(perf_test_iters):
-        o = flash_attn_varlen_func(q, k, v, cu_seqlen, cu_seqlen, max_seqlen, max_seqlen, causal=True)
+        o = flash_attn_varlen_func(q, k, v, cu_seqlens_q=cu_seqlen, cu_seqlens_k=cu_seqlen, max_seqlen_q=max_seqlen, max_seqlen_k=max_seqlen, causal=True)
         torch.autograd.backward(o, vo_grad)
         
     torch.cuda.synchronize()

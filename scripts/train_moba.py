@@ -23,6 +23,9 @@ import math
 import argparse
 from functools import partial
 
+# Disable Inductor autotuning to avoid unstable Triton kernel crashes and reduce compile overhead.
+os.environ["TORCHINDUCTOR_MAX_AUTOTUNE"] = "0"
+
 import torch
 from datasets import load_dataset
 from transformers import (
@@ -218,7 +221,11 @@ def main():
         f"(chunk_size={args.moba_chunk_size}, topk={args.moba_topk})"
     )
 
-    # 2. Load tokenizer and model
+    # 2. Enable cuDNN TF32 only (cuBLAS TF32 crashes with torch.compile in this env)
+    torch.backends.cudnn.allow_tf32 = True
+    print("[CUDA] Enabled cuDNN TF32")
+
+    # 3. Load tokenizer and model
     print(f"[Model] Loading {args.model} ...")
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -240,7 +247,7 @@ def main():
     total_params = sum(p.numel() for p in model.parameters())
     print(f"[Model] Loaded. Total parameters: {total_params / 1e6:.2f}M")
 
-    # 3. Load and preprocess dataset
+    # 4. Load and preprocess dataset
     print(f"[Data] Loading corpus from {args.data} ...")
     ds = load_dataset("parquet", data_files=args.data, split="train")
     print(f"[Data] Raw documents: {len(ds)}")
@@ -270,13 +277,13 @@ def main():
     )
     print(f"[Data] Packed training examples: {len(lm_dataset)} (block_size={block_size})")
 
-    # 4. Causal LM data collator
+    # 5. Causal LM data collator
     data_collator = DataCollatorForLanguageModeling(
         tokenizer=tokenizer,
         mlm=False,
     )
 
-    # 5. Compute training steps for save/warmup convenience
+    # 6. Compute training steps for save/warmup convenience
     total_batch_size = (
         args.per_device_train_batch_size
         * args.gradient_accumulation_steps
@@ -305,7 +312,7 @@ def main():
         remove_unused_columns=False,
     )
 
-    # 6. Trainer
+    # 8. Trainer
     trainer = MFUTrainer(
         model=model,
         args=training_args,
