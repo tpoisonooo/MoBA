@@ -108,7 +108,7 @@ def parse_args():
     parser.add_argument(
         "--logging_steps",
         type=int,
-        default=10,
+        default=1,
     )
     parser.add_argument(
         "--save_steps",
