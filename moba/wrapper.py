@@ -1,6 +1,6 @@
 import torch
 from typing import Callable, Tuple, Optional
-from flash_attn.cute import flash_attn_func
+from flash_attn import flash_attn_func
 from .config import MoBAConfig
 
 
@@ -79,6 +79,6 @@ def moba_layer(
         query = query.transpose(1, 2)
         key = key.transpose(1, 2)
         value = value.transpose(1, 2)
-        out = flash_attn_func(query, key, value, softmax_scale=scaling, causal=True)
+        out = flash_attn_func(query, key, value, dropout, scaling, True)
     out = fa_to_hf(out, batch)
     return out, None
