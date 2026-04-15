@@ -2,13 +2,66 @@
 
 import torch
 
-from flash_attn import flash_attn_varlen_func
+from flash_attn.cute.interface import _flash_attn_fwd as _flash_attn_fwd_fa4
 from flash_attn.flash_attn_interface import (
-    _flash_attn_varlen_forward,
     _flash_attn_varlen_backward,
 )
 from functools import lru_cache
 from einops import rearrange
+
+
+class SelfAttnFA4FwdFA2Bwd(torch.autograd.Function):
+    """Self attention with FA4 forward and FA2 backward for sm90 compatibility."""
+
+    @staticmethod
+    def forward(ctx, q, k, v, cu_seqlen, max_seqlen):
+        softmax_scale = q.shape[-1] ** (-0.5)
+        out, lse = _flash_attn_fwd_fa4(
+            q=q,
+            k=k,
+            v=v,
+            cu_seqlens_q=cu_seqlen,
+            cu_seqlens_k=cu_seqlen,
+            max_seqlen_q=max_seqlen,
+            max_seqlen_k=max_seqlen,
+            softmax_scale=softmax_scale,
+            causal=True,
+            return_lse=True,
+        )
+        ctx.softmax_scale = softmax_scale
+        ctx.max_seqlen = max_seqlen
+        ctx.save_for_backward(q, k, v, out, lse, cu_seqlen)
+        return out
+
+    @staticmethod
+    def backward(ctx, d_output):
+        q, k, v, out, lse, cu_seqlen = ctx.saved_tensors
+        softmax_scale = ctx.softmax_scale
+        max_seqlen = ctx.max_seqlen
+        d_output = d_output.contiguous()
+        dq, dk, dv, _ = _flash_attn_varlen_backward(
+            dout=d_output,
+            q=q,
+            k=k,
+            v=v,
+            out=out,
+            softmax_lse=lse,
+            dq=None,
+            dk=None,
+            dv=None,
+            cu_seqlens_q=cu_seqlen,
+            cu_seqlens_k=cu_seqlen,
+            max_seqlen_q=max_seqlen,
+            max_seqlen_k=max_seqlen,
+            dropout_p=0.0,
+            softmax_scale=softmax_scale,
+            causal=True,
+            window_size=(-1, -1),
+            softcap=0.0,
+            alibi_slopes=None,
+            deterministic=True,
+        )
+        return dq, dk, dv, None, None
 
 
 @lru_cache(maxsize=16)
@@ -85,24 +138,22 @@ class MixedAttention(torch.autograd.Function):
         ctx.moba_chunk_size = moba_chunk_size
         ctx.softmax_scale = softmax_scale = q.shape[-1] ** (-0.5)
 
-        # self attn
-        _, _, _, _, self_attn_out_sh, self_attn_lse_hs, _, _ = (
-            _flash_attn_varlen_forward(
-                q=q,
-                k=k,
-                v=v,
-                cu_seqlens_q=self_attn_cu_seqlen,
-                cu_seqlens_k=self_attn_cu_seqlen,
-                max_seqlen_q=max_seqlen,
-                max_seqlen_k=max_seqlen,
-                softmax_scale=softmax_scale,
-                causal=True,
-                dropout_p=0.0,
-            )
+        # self attn (FA4 forward for speed)
+        self_attn_out_sh, self_attn_lse_hs = _flash_attn_fwd_fa4(
+            q=q,
+            k=k,
+            v=v,
+            cu_seqlens_q=self_attn_cu_seqlen,
+            cu_seqlens_k=self_attn_cu_seqlen,
+            max_seqlen_q=max_seqlen,
+            max_seqlen_k=max_seqlen,
+            softmax_scale=softmax_scale,
+            causal=True,
+            return_lse=True,
         )
 
-        # moba attn
-        _, _, _, _, moba_attn_out, moba_attn_lse_hs, _, _ = _flash_attn_varlen_forward(
+        # moba attn (FA4 forward for speed)
+        moba_attn_out, moba_attn_lse_hs = _flash_attn_fwd_fa4(
             q=moba_q,
             k=moba_kv[:, 0],
             v=moba_kv[:, 1],
@@ -112,7 +163,7 @@ class MixedAttention(torch.autograd.Function):
             max_seqlen_k=moba_chunk_size,
             softmax_scale=softmax_scale,
             causal=False,
-            dropout_p=0.0,
+            return_lse=True,
         )
 
         # convert lse shape hs -> sh ( follow the legacy mix attn logic )
@@ -316,9 +367,7 @@ def moba_attn_varlen(
 
     # corner case: if no moba attn needed, just return self attn
     if not need_moba_attn:
-        return flash_attn_varlen_func(
-            q, k, v, cu_seqlens, cu_seqlens, max_seqlen, max_seqlen, causal=True
-        )
+        return SelfAttnFA4FwdFA2Bwd.apply(q, k, v, cu_seqlens, max_seqlen)
 
     self_attn_cu_seqlen = cu_chunk
 
@@ -338,12 +387,13 @@ def moba_attn_varlen(
         .mean(dim=1)
         .float()
     )
-    # Removed fp32 casts for gating to reduce memory bandwidth and kernel launch overhead.
-    # q = q.type(torch.float32)
-    # key_gate_weight = key_gate_weight.type(torch.float32)
+    q = q.type(torch.float32)
+    key_gate_weight = key_gate_weight.type(torch.float32)
     gate = torch.einsum(
         "nhd,shd->nhs", key_gate_weight, q
     )  # gate [ F_N_CHUNK, HEAD, SEQ ]
+    key_gate_weight = key_gate_weight.type_as(k)
+    q = q.type_as(k)
 
     # pose process gate, masking unchosen batch and apply causal mask to current chunk
     gate_seq_idx = torch.arange(0, seqlen, device=q.device, dtype=torch.int32)[
